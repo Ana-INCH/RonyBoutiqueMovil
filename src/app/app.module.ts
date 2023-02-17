@@ -3,14 +3,14 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { PubliccardsComponent } from './public/components/publiccards/publiccards.component';
 // import { PubliccardsComponent } from './public/components/publiccards/publiccards.component';
 import { PrivateNavbarComponent } from './private/template/private-navbar/private-navbar.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    // PubliccardsComponent,
-    PrivateNavbarComponent
+    PubliccardsComponent
   ],
   imports: [
     BrowserModule,
