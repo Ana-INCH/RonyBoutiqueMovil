@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { PrivateboutiqueComponent } from './private/sections/privateboutique/privateboutique.component';
 import { PrivateinicioComponent } from './private/sections/privateinicio/privateinicio.component';
 import { PublicCardComponent } from './public/components/public-card/public-card.component';
 import { PublicFavoritesComponent } from './public/components/public-favorites/public-favorites.component';
@@ -14,6 +15,10 @@ const routes: Routes = [
   {
     path: "dashboard/inicio",
     component: PrivateinicioComponent
+  },
+  {
+    path: "dashboard/boutique",
+    component: PrivateboutiqueComponent
   },
 
   //Componentes:

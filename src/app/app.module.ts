@@ -18,6 +18,10 @@ import { PublicContentComponent } from './public/template/public-content/public-
 import { PublicFooterComponent } from './public/template/public-footer/public-footer.component';
 import { PublicHeaderComponent } from './public/template/public-header/public-header.component';
 import { PublicNavbarComponent } from './public/template/public-navbar/public-navbar.component';
+import { PrivateboutiqueComponent } from './private/sections/privateboutique/privateboutique.component';
+import { PrivateclothesComponent } from './private/sections/privateboutique/subcomponents/privateclothes/privateclothes.component';
+import { PrivatetrademarksComponent } from './private/sections/privateboutique/subcomponents/privatetrademarks/privatetrademarks.component';
+import { PrivatetypeclothesComponent } from './private/sections/privateboutique/subcomponents/privatetypeclothes/privatetypeclothes.component';
 
 @NgModule({
   declarations: [
@@ -36,6 +40,10 @@ import { PublicNavbarComponent } from './public/template/public-navbar/public-na
     PublicFooterComponent,
     PublicHeaderComponent,
     PublicNavbarComponent,
+    PrivateboutiqueComponent,
+    PrivateclothesComponent,
+    PrivatetrademarksComponent,
+    PrivatetypeclothesComponent,
   ],
   imports: [
     BrowserModule,
