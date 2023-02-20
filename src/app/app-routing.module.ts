@@ -1,10 +1,12 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { PrivateinicioComponent } from './private/sections/privateinicio/privateinicio.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: '/home', pathMatch: 'full' },
+  { path: '', redirectTo: '/inicio', pathMatch: 'full' },
   {
-    path: "privado",
+    path: "inicio",
+    component: PrivateinicioComponent
   }
 ];
 
