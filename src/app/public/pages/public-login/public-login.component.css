@@ -1,0 +1,75 @@
+form {
+  margin: auto;
+  width: 50%;
+  padding: 20px;
+  background-color: white;
+}
+.texto-derecha {
+  text-align: right;
+}
+.bg3 {
+  background-color: #000000;
+}
+.p-b-32 {
+  padding-bottom: 32px;
+}
+.p-t-75 {
+  padding-top: 75px;
+}
+.btn-dark{
+  background-color: #000000;
+}
+
+  * {
+    font-family: Century Gothic, sans-serif;
+  }
+
+
+footer .main-footer{  padding: 20px 0;  background: #000000;}
+footer ul{  padding-left: 0;  list-style: none;}
+
+
+.footer-copyright { background: #000000;}
+.footer-copyright .logo {    display: inherit;}
+.footer-copyright p { color: #505050; margin: 2px 0 0;}
+
+
+.footer-top{  background: #000000;  padding-bottom: 30px; margin-bottom: 30px;  border-bottom: 3px solid #222;}
+
+
+footer.transparent .footer-top, footer.transparent .main-footer{  background: transparent;}
+footer.transparent .footer-copyright{ background: none repeat scroll 0 0 rgba(0, 0, 0, 0.3) ;}
+
+
+footer.light .footer-top{ background: #f9f9f9;}
+footer.light .main-footer{  background: #f9f9f9;}
+footer.light .footer-copyright{ background: none repeat scroll 0 0 rgba(25, 25, 25, 0.3) ;}
+
+.widget-title{
+  color: #b3b3b3;
+}
+.widget{  padding: 20px;  margin-bottom: 40px;}
+.widget.widget-last{  margin-bottom: 0px;}
+.widget.no-box{ padding: 0; background-color: transparent;  margin-bottom: 40px;
+  box-shadow: none; -webkit-box-shadow: none; -moz-box-shadow: none; -ms-box-shadow: none; -o-box-shadow: none;}
+.widget.subscribe p{  margin-bottom: 18px;}
+
+.typo-light h1, 
+.typo-light p,
+.typo-light div,
+.typo-light span,
+.typo-light small{  color: #fff;}
+
+ul.social-footer2 { margin: 0;padding: 0;}
+ul.social-footer2 li {display: inline-block;}
+ul.social-footer2 li a:hover {background-color:#000000;}
+ul.social-footer2 li a {display: block; text-align: center;}
+.button{background-color: #252525; color:#fff;}
+.btn:hover, .btn:focus, .btn.active {background: #000000;color: #fff;
+-webkit-box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+-moz-box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+-ms-box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+-o-box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+
+}
