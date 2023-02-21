@@ -11,11 +11,11 @@ import { PublicLoginComponent } from './public/pages/public-login/public-login.c
 import { PublicRegisterComponent } from './public/pages/public-register/public-register.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'dashboard/inicio', pathMatch: 'full' },
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
   {
     path: "dashboard/inicio",
     component: PrivateinicioComponent
-  },
+  }, 
   {
     path: "dashboard/boutique",
     component: PrivateboutiqueComponent
