@@ -1,0 +1,33 @@
+<section class=" d-flex align-items-center justify-content-center" style="background-color: #ffffff;">
+    <div class="container py-1">
+        <div style="text-align:center;">
+            <img src="../../assets/img/LogoLogin.png" alt="" style="width: 300px;">
+        </div>
+        <br><br>
+        <div class="row d-flex justify-content-center align-items-center">
+            <div class="col-md-6 d-flex align-items-center">
+                <form class="w-100">
+                    <div class="form-outline mb-4">
+                        <label class="form-label" for="">Nombre Completo</label>
+                        <input type="text" class="form-control form-control-lg" [(ngModel)]="new_user.name" />
+                    </div>
+                    <div class="form-outline mb-4">
+                        <label class="form-label" for="">Nombre de Usuario</label>
+                        <input type="text" class="form-control form-control-lg" [(ngModel)]="new_user.username"/>
+                    </div>
+                    <div class="form-outline mb-4">
+                        <label class="form-label" for="">Contraseña</label>
+                        <input type="password" class="form-control form-control-lg" [(ngModel)]="new_user.password"/>
+                    </div>
+                    <div class="texto-derecha">
+                        <a class="small text-muted" style="color: #393f81;" href="login">Volver</a>
+                    </div>
+                    <div class="pt-1 mb-4 text-center">
+                        <br>
+                        <button class="btn btn-dark btn-lg btn-block" type="button">Registrarse</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

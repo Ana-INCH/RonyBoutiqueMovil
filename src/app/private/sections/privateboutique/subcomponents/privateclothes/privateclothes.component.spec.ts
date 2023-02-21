@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PubliccardsComponent } from './publiccards.component';
+import { PrivateclothesComponent } from './privateclothes.component';
 
-describe('PubliccardsComponent', () => {
-  let component: PubliccardsComponent;
-  let fixture: ComponentFixture<PubliccardsComponent>;
+describe('PrivateclothesComponent', () => {
+  let component: PrivateclothesComponent;
+  let fixture: ComponentFixture<PrivateclothesComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PubliccardsComponent ]
+      declarations: [ PrivateclothesComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(PubliccardsComponent);
+    fixture = TestBed.createComponent(PrivateclothesComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

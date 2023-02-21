@@ -1,20 +1,54 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { PubliccardsComponent } from './public/components/publiccards/publiccards.component';
-// import { PubliccardsComponent } from './public/components/publiccards/publiccards.component';
-import { PrivateNavbarComponent } from './private/template/private-navbar/private-navbar.component';
+import { PrivateheaderComponent } from './private/template/privateheader/privateheader.component';
+import { PrivatenavbarComponent } from './private/template/privatenavbar/privatenavbar.component';
+import { PrivateinicioComponent } from './private/sections/privateinicio/privateinicio.component';
+import { PublicCardComponent } from './public/components/public-card/public-card.component';
+import { PublicFavoritesComponent } from './public/components/public-favorites/public-favorites.component';
+import { PublicShoppingcartComponent } from './public/components/public-shoppingcart/public-shoppingcart.component';
+import { PublicClientComponent } from './public/pages/public-client/public-client.component';
+import { PublicIndexComponent } from './public/pages/public-index/public-index.component';
+import { PublicLoginComponent } from './public/pages/public-login/public-login.component';
+import { PublicRegisterComponent } from './public/pages/public-register/public-register.component';
+import { PublicContentComponent } from './public/template/public-content/public-content.component';
+import { PublicFooterComponent } from './public/template/public-footer/public-footer.component';
+import { PublicHeaderComponent } from './public/template/public-header/public-header.component';
+import { PublicNavbarComponent } from './public/template/public-navbar/public-navbar.component';
+import { PrivateboutiqueComponent } from './private/sections/privateboutique/privateboutique.component';
+import { PrivateclothesComponent } from './private/sections/privateboutique/subcomponents/privateclothes/privateclothes.component';
+import { PrivatetrademarksComponent } from './private/sections/privateboutique/subcomponents/privatetrademarks/privatetrademarks.component';
+import { PrivatetypeclothesComponent } from './private/sections/privateboutique/subcomponents/privatetypeclothes/privatetypeclothes.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    PubliccardsComponent
+    PrivateheaderComponent,
+    PrivatenavbarComponent,
+    PrivateinicioComponent,
+    PublicCardComponent,
+    PublicFavoritesComponent,
+    PublicShoppingcartComponent,
+    PublicClientComponent,
+    PublicIndexComponent,
+    PublicLoginComponent,
+    PublicRegisterComponent,
+    PublicContentComponent,
+    PublicFooterComponent,
+    PublicHeaderComponent,
+    PublicNavbarComponent,
+    PrivateboutiqueComponent,
+    PrivateclothesComponent,
+    PrivatetrademarksComponent,
+    PrivatetypeclothesComponent,
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    FormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]

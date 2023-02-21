@@ -1,11 +1,36 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { PrivateboutiqueComponent } from './private/sections/privateboutique/privateboutique.component';
+import { PrivateinicioComponent } from './private/sections/privateinicio/privateinicio.component';
+import { PublicCardComponent } from './public/components/public-card/public-card.component';
+import { PublicFavoritesComponent } from './public/components/public-favorites/public-favorites.component';
+import { PublicShoppingcartComponent } from './public/components/public-shoppingcart/public-shoppingcart.component';
+import { PublicClientComponent } from './public/pages/public-client/public-client.component';
+import { PublicIndexComponent } from './public/pages/public-index/public-index.component';
+import { PublicLoginComponent } from './public/pages/public-login/public-login.component';
+import { PublicRegisterComponent } from './public/pages/public-register/public-register.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: '/home', pathMatch: 'full' },
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
   {
-    path: "privado",
-  }
+    path: "dashboard/inicio",
+    component: PrivateinicioComponent
+  }, 
+  {
+    path: "dashboard/boutique",
+    component: PrivateboutiqueComponent
+  },
+
+  //Componentes:
+  { path: "shoppingcart", component: PublicShoppingcartComponent },
+  { path: "favorites", component: PublicFavoritesComponent },
+  { path: "card", component: PublicCardComponent },
+  //[PublicUrlGuard]
+  //Paginas:canActivate:
+  { path: "index", component: PublicIndexComponent },
+  { path: "login", component: PublicLoginComponent },
+  { path: "register", component: PublicRegisterComponent },
+  { path: "client", component: PublicClientComponent },
 ];
 
 @NgModule({

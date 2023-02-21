@@ -1,0 +1,96 @@
+<div class="table-responsive" style="max-height: 500px">
+    <table class="table table-hover " >
+        <thead class="">
+            <th>
+                #
+            </th>
+            <th>
+                Marca
+            </th>
+            <th>
+                Tipo de producto
+            </th>
+            <th>
+                Categoría
+            </th>
+            <th>
+                Nombre
+            </th>
+            <th>
+                Descripción
+            </th>
+            <th>
+                Imagen
+            </th>
+            <th>
+                Talla
+            </th>
+            <th>
+                Cantidad
+            </th>
+
+            <th colspan="2">
+                Acciones
+            </th>
+        </thead>
+        <tbody>
+
+
+            <!-- @foreach ($productos as $pro) -->
+                <tr>
+                    <td>
+                        <!-- {{ $pro->id }} -->
+                        1
+                    </td>
+                    <td>
+                        <!-- @foreach ($trademarks as $trade) -->
+                            <!-- @if ($trade->id == $pro->trademark_id) -->
+                                <!-- {{ $trade->name }} -->
+                            <!-- @endif -->
+                        <!-- @endforeach {{-- trademark_id -> name --}} -->
+                        Ejemplo
+                    </td>
+                    <td>
+                        <!-- @foreach ($typeclothes as $type) -->
+                            <!-- @if ($type->id == $pro->type_clothes_id) -->
+                                <!-- {{ $type->type }} -->
+                            <!-- @endif -->
+                        <!-- @endforeach {{-- trademark_id -> name --}} -->
+                        Ejemplo
+                    </td>
+                    <td>
+                        <!-- {{ $pro->type_costumer_clothe }} {{-- type_costumer_clothe --}} -->
+                        Ejemplo
+                    </td>
+                    <td>
+                        <!-- {{ $pro->name }} {{-- name --}} -->
+                        Ejemplo
+                    </td>
+                    <td>
+                        <!-- {{ $pro->description }} {{-- description --}} -->
+                        Ejemplo
+                    </td>
+                    <td>
+                        <!-- <img style="max-width: 100px" src="{{ $pro->img }}" alt=""> {{-- img --}} -->
+                        imagen
+                    </td>
+                    <td>
+                        <!-- {{ $pro->size }} {{-- size --}} -->
+                        Ejemplo
+                    </td>
+                    <td>
+                        <!-- {{ $pro->stock }} {{-- stock --}} -->
+                        Ejemplo
+                    </td>
+                    <td>
+                        <a class="btn btn-outline-dark" href="#" role="button">Editar</a>
+                    </td>
+                    <td>
+                        <a class="btn btn-outline-dark" href="#" role="button">Eliminar</a>
+                    </td>
+                </tr>
+            <!-- @endforeach -->
+
+        </tbody>
+    </table>
+</div>
