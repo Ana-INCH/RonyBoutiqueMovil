@@ -24,6 +24,8 @@ import { PrivatetrademarksComponent } from './private/sections/privateboutique/s
 import { PrivatetypeclothesComponent } from './private/sections/privateboutique/subcomponents/privatetypeclothes/privatetypeclothes.component';
 import { PublicSearchComponent } from './public/components/public-search/public-search.component';
 import { PublicItemComponent } from './public/components/public-item/public-item.component';
+import { PublicUserService } from './services/public-user.service';
+import { PublicProductService } from './services/public-product.service';
 
 @NgModule({
   declarations: [
@@ -54,7 +56,10 @@ import { PublicItemComponent } from './public/components/public-item/public-item
     AppRoutingModule,
     FormsModule
   ],
-  providers: [],
+  providers: [
+    PublicUserService,
+    PublicProductService
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

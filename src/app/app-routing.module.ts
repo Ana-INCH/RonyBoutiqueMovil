@@ -4,6 +4,7 @@ import { PrivateboutiqueComponent } from './private/sections/privateboutique/pri
 import { PrivateinicioComponent } from './private/sections/privateinicio/privateinicio.component';
 import { PublicCardComponent } from './public/components/public-card/public-card.component';
 import { PublicFavoritesComponent } from './public/components/public-favorites/public-favorites.component';
+import { PublicSearchComponent } from './public/components/public-search/public-search.component';
 import { PublicShoppingcartComponent } from './public/components/public-shoppingcart/public-shoppingcart.component';
 import { PublicClientComponent } from './public/pages/public-client/public-client.component';
 import { PublicIndexComponent } from './public/pages/public-index/public-index.component';
@@ -31,6 +32,7 @@ const routes: Routes = [
   { path: "login", component: PublicLoginComponent },
   { path: "register", component: PublicRegisterComponent },
   { path: "client", component: PublicClientComponent },
+  {path: "search", component: PublicSearchComponent},
 ];
 
 @NgModule({
