@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PublicFooterComponent } from './public-footer.component';
+import { PublicHeadComponent } from './public-head.component';
 
-describe('PublicFooterComponent', () => {
-  let component: PublicFooterComponent;
-  let fixture: ComponentFixture<PublicFooterComponent>;
+describe('PublicHeadComponent', () => {
+  let component: PublicHeadComponent;
+  let fixture: ComponentFixture<PublicHeadComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PublicFooterComponent ]
+      declarations: [ PublicHeadComponent ]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(PublicFooterComponent);
+    fixture = TestBed.createComponent(PublicHeadComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -15,8 +15,6 @@ import { PublicIndexComponent } from './public/pages/public-index/public-index.c
 import { PublicLoginComponent } from './public/pages/public-login/public-login.component';
 import { PublicRegisterComponent } from './public/pages/public-register/public-register.component';
 import { PublicContentComponent } from './public/template/public-content/public-content.component';
-import { PublicFooterComponent } from './public/template/public-footer/public-footer.component';
-import { PublicHeaderComponent } from './public/template/public-header/public-header.component';
 import { PublicNavbarComponent } from './public/template/public-navbar/public-navbar.component';
 import { PrivateboutiqueComponent } from './private/sections/privateboutique/privateboutique.component';
 import { PrivateclothesComponent } from './private/sections/privateboutique/subcomponents/privateclothes/privateclothes.component';
@@ -30,6 +28,8 @@ import { PrivateclothesformComponent } from './private/sections/privateboutique/
 import { PrivatetrademarksformComponent } from './private/sections/privateboutique/subcomponents/privatetrademarksform/privatetrademarksform.component';
 import { PrivatetypeclothesformComponent } from './private/sections/privateboutique/subcomponents/privatetypeclothesform/privatetypeclothesform.component';
 import { PrivateiotComponent } from './private/sections/privateiot/privateiot.component';
+import { PublicHeadComponent } from './public/template/public-head/public-head.component';
+import { PublicHeaderComponent } from './public/template/public-header/public-header.component';
 
 @NgModule({
   declarations: [
@@ -45,8 +45,6 @@ import { PrivateiotComponent } from './private/sections/privateiot/privateiot.co
     PublicLoginComponent,
     PublicRegisterComponent,
     PublicContentComponent,
-    PublicFooterComponent,
-    PublicHeaderComponent,
     PublicNavbarComponent,
     PrivateboutiqueComponent,
     PrivateclothesComponent,
@@ -57,7 +55,9 @@ import { PrivateiotComponent } from './private/sections/privateiot/privateiot.co
     PrivateclothesformComponent,
     PrivatetypeclothesformComponent,
     PrivatetrademarksformComponent,
-    PrivateiotComponent
+    PrivateiotComponent,
+    PublicHeadComponent,
+    PublicHeaderComponent
   ],
   imports: [
     BrowserModule,
