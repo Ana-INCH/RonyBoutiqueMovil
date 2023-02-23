@@ -22,6 +22,8 @@ import { PrivateboutiqueComponent } from './private/sections/privateboutique/pri
 import { PrivateclothesComponent } from './private/sections/privateboutique/subcomponents/privateclothes/privateclothes.component';
 import { PrivatetrademarksComponent } from './private/sections/privateboutique/subcomponents/privatetrademarks/privatetrademarks.component';
 import { PrivatetypeclothesComponent } from './private/sections/privateboutique/subcomponents/privatetypeclothes/privatetypeclothes.component';
+import { PublicSearchComponent } from './public-search/public-search.component';
+import { PublicItemComponent } from './public/components/public-item/public-item.component';
 
 @NgModule({
   declarations: [
@@ -44,6 +46,8 @@ import { PrivatetypeclothesComponent } from './private/sections/privateboutique/
     PrivateclothesComponent,
     PrivatetrademarksComponent,
     PrivatetypeclothesComponent,
+    PublicSearchComponent,
+    PublicItemComponent,
   ],
   imports: [
     BrowserModule,
