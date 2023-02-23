@@ -29,6 +29,7 @@ import { PublicProductService } from './services/public-product.service';
 import { PrivateclothesformComponent } from './private/sections/privateboutique/subcomponents/privateclothesform/privateclothesform.component';
 import { PrivatetrademarksformComponent } from './private/sections/privateboutique/subcomponents/privatetrademarksform/privatetrademarksform.component';
 import { PrivatetypeclothesformComponent } from './private/sections/privateboutique/subcomponents/privatetypeclothesform/privatetypeclothesform.component';
+import { PrivateiotComponent } from './private/sections/privateiot/privateiot.component';
 
 @NgModule({
   declarations: [
@@ -55,7 +56,8 @@ import { PrivatetypeclothesformComponent } from './private/sections/privatebouti
     PublicItemComponent,
     PrivateclothesformComponent,
     PrivatetypeclothesformComponent,
-    PrivatetrademarksformComponent
+    PrivatetrademarksformComponent,
+    PrivateiotComponent
   ],
   imports: [
     BrowserModule,

@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { PrivateboutiqueComponent } from './private/sections/privateboutique/privateboutique.component';
 import { PrivateinicioComponent } from './private/sections/privateinicio/privateinicio.component';
+import { PrivateiotComponent } from './private/sections/privateiot/privateiot.component';
 import { PublicCardComponent } from './public/components/public-card/public-card.component';
 import { PublicFavoritesComponent } from './public/components/public-favorites/public-favorites.component';
 import { PublicSearchComponent } from './public/components/public-search/public-search.component';
@@ -20,6 +21,10 @@ const routes: Routes = [
   {
     path: "dashboard/boutique",
     component: PrivateboutiqueComponent
+  },
+  {
+    path: "dashboard/iot",
+    component: PrivateiotComponent
   },
 
   //Componentes:
