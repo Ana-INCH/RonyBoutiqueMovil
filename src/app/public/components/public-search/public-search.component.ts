@@ -3,6 +3,8 @@ import { Component } from '@angular/core';
 interface Product {
   name: string;
   category: string;
+  price: number;
+  description: string;
 }
 
 @Component({
@@ -14,12 +16,12 @@ interface Product {
 export class PublicSearchComponent {
   searchTerm: string = '';
   products: Product[] = [
-    { name: 'Producto 1', category: 'Categoría 1' },
-    { name: 'Producto 2', category: 'Categoría 2' },
-    { name: 'Producto 3', category: 'Categoría 1' },
-    { name: 'Producto 4', category: 'Categoría 3' },
-    { name: 'Producto 5', category: 'Categoría 2' },
-    { name: 'Producto 6', category: 'Categoría 3' }
+    { name: 'Producto 1', category: 'Categoría 1', price: 12, description: "Description",  },
+    { name: 'Producto 2', category: 'Categoría 2', price: 12, description: "Description",  },
+    { name: 'Producto 3', category: 'Categoría 1', price: 12, description: "Description",  },
+    { name: 'Producto 4', category: 'Categoría 3', price: 12, description: "Description",  },
+    { name: 'Producto 5', category: 'Categoría 2', price: 12, description: "Description",  },
+    { name: 'Producto 6', category: 'Categoría 3', price: 12, description: "Description",  }
   ];
   filteredProducts: Product[] = [];
 
