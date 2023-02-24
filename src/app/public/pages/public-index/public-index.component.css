@@ -66,7 +66,7 @@ ion-button{
   --bs-gradient: linear-gradient(180deg, rgba(255, 254, 254, 0.15), rgba(255, 254, 254, 0));
 }
 * {
-  font-family: Century, sans-serif;
+  font-family: Century Gothic, sans-serif;
 }
 *,
 *::before,
