@@ -6,7 +6,7 @@ import { PublicUserService } from 'src/app/services/public-user.service';
   templateUrl: './public-client.component.html',
   styleUrls: ['./public-client.component.css']
 })
-export class PublicClientComponent implements OnInit{
+export class PublicClientComponent implements OnInit {
 
   user: any;
 
@@ -14,5 +14,23 @@ export class PublicClientComponent implements OnInit{
 
   ngOnInit(): void {
     this.user = this.PublicUserService.getUserInfo();
+  }
+
+  isEditing = false;
+
+  toggleForm() {
+    this.isEditing = !this.isEditing;
+  }
+  toggleEdit() {
+    this.isEditing = !this.isEditing;
+  }
+
+  showForm = true;
+  success = false;
+
+  saveChanges() {
+    this.showForm = false;
+    this.success = true;
+    this.isEditing = false;
   }
 }
