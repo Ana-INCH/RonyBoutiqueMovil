@@ -13,3 +13,15 @@
 .aclientActive>img {
     content: url('../../../../assets/images/AUsuarioIconActive.png');
 }
+
+.inicioActive>img{
+    content: url('../../../../assets/images/HouseIconActive.png')
+}
+
+.tableActive>img{
+    content: url('../../../../assets/images/tableIconActive.png')
+}
+
+.iotActive>img{
+    content: url('../../../../assets/images/CameraIconActive.png')
+}

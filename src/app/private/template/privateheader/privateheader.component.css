@@ -1,3 +1,7 @@
 .shoppingcartActive>img {
     content: url('../../../../assets/images/BagIconActive.png');
 }
+
+.aclientActive>img {
+    content: url('../../../../assets/images/AUsuarioIconActive.png');
+}
