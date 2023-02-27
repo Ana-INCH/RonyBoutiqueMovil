@@ -36,7 +36,7 @@ export class PublicRegisterComponent {
       alert("Los campos no pueden estar vacíos")
     }
 
-  }//cierre del método login
+  }
 }
 
 
