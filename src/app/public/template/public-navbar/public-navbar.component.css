@@ -1,0 +1,15 @@
+.indexActive>img {
+    content: url('../../../../assets/images/HouseIconActive.png');
+}
+
+.asearchActive>img {
+    content: url('../../../../assets/images/LupaIconActive.png');
+}
+
+.actifavoritesActive>img {
+    content: url('../../../../assets/images/HeartIconActive.png');
+}
+
+.aclientActive>img {
+    content: url('../../../../assets/images/AUsuarioIconActive.png');
+}
