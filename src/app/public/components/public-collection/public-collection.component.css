@@ -1,0 +1,23 @@
+.row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.form-check-input:checked {
+    background-color: #000;
+    border-color: #000;
+}
+
+input:focus {
+    border-color: #000;
+}
+
+.btn-check:active+.btn-outline-dark,
+.btn-check:checked+.btn-outline-dark,
+.btn-outline-dark.active,
+.btn-outline-dark.dropdown-toggle.show,
+.btn-outline-dark:active {
+    color: #fff;
+    background-color: #000;
+    border-color: #000;
+}

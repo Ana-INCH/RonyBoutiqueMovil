@@ -30,6 +30,9 @@ import { PrivatetypeclothesformComponent } from './private/sections/privatebouti
 import { PrivateiotComponent } from './private/sections/privateiot/privateiot.component';
 import { PublicHeadComponent } from './public/template/public-head/public-head.component';
 import { PublicHeaderComponent } from './public/template/public-header/public-header.component';
+import { PublicCollectionComponent } from './public/components/public-collection/public-collection.component';
+import { PublicGiftguideComponent } from './public/components/public-giftguide/public-giftguide.component';
+import { PublicNewsComponent } from './public/components/public-news/public-news.component';
 
 @NgModule({
   declarations: [
@@ -57,7 +60,10 @@ import { PublicHeaderComponent } from './public/template/public-header/public-he
     PrivatetrademarksformComponent,
     PrivateiotComponent,
     PublicHeadComponent,
-    PublicHeaderComponent
+    PublicHeaderComponent,
+    PublicCollectionComponent,
+    PublicGiftguideComponent,
+    PublicNewsComponent
   ],
   imports: [
     BrowserModule,

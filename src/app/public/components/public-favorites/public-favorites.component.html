@@ -1,15 +1,32 @@
-<h2>Favoritos</h2>
-<div class="container">
-  <div class="col-6 col-md-6 xorder-md-last h-100">
+
+<h2 class="text-center">Favoritos</h2>
+<br>
+<div class="container d-flex">
+  <div class="col-6 col-md-6 border-md-last h-100">
     <img src="../../../../assets/img/gallery/hat.png" class="img-fluid">
   </div>
-  <div class="col-6 col-md-6">
-    <div class="card-body d-flex flex-column align-self-end h-100" *ngFor="let favorito of favoritos">
-      <h5 class="card-title d-flex flex-column align-self-end">{{favorito.nombre}}</h5>
-      <p class="card-text d-flex flex-column align-self-end">{{favorito.descripcion}}</p>
-      <p class="card-text d-flex flex-column align-self-end">Precio: {{favorito.precio | currency}}
-      </p>
-      <button class="btn btn-dark btn-lg btn-block float-end">Eliminar de Favoritos</button>
+  <hr style="height:100px" orient="vertical">
+  <div class="col-5 col-md-5">
+    <div class="card-body d-flex flex-column h-100" *ngFor="let favorito of favoritos">
+      <h5>{{favorito.nombre}}</h5>
+      <p>{{favorito.descripcion}}</p>
+      <p>Precio: {{favorito.precio | currency}}</p>
+      <button class="btn btn-dark float-end">Eliminar</button>
+    </div>
+  </div>
+</div>
+<br>
+<div class="container d-flex">
+  <div class="col-6 col-md-6 border-md-last h-100">
+    <img src="../../../../assets/img/gallery/hat.png" class="img-fluid">
+  </div>
+  <hr style="height:100px" orient="vertical">
+  <div class="col-5 col-md-5">
+    <div class="card-body d-flex flex-column h-100" *ngFor="let favorito of favoritos">
+      <h5>{{favorito.nombre}}</h5>
+      <p>{{favorito.descripcion}}</p>
+      <p>Precio: {{favorito.precio | currency}}</p>
+      <button class="btn btn-dark float-end">Eliminar</button>
     </div>
   </div>
 </div>
