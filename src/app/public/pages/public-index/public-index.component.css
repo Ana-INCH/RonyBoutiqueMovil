@@ -362,6 +362,10 @@ output {
   margin-left: auto;
 }
 
+.btn-dark{
+  background-color: #000000;
+}
+
 .row {
   --bs-gutter-x: 2rem;
   --bs-gutter-y: 0;
