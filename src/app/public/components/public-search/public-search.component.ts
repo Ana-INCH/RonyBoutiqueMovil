@@ -10,7 +10,7 @@ interface Product {
 @Component({
   selector: 'app-public-search',
   templateUrl: './public-search.component.html',
-  styleUrls: ['../../pages/public-index/public-index.component.css']
+  styleUrls: ['./public-search.component.css']
 })
 
 export class PublicSearchComponent {

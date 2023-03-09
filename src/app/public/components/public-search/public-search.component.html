@@ -1,111 +1,102 @@
-<div class="container my-3" style="background-color: white;">
-  <div class="row" style="background-color: white;" >
+<div class="container" style="background-color: white;">
+  <div class="row" style="background-color: white;">
     <div class="col-md-6" style="background-color: white;">
       <form>
         <div class="input-group mb-3">
           <input type="text" class="form-control" placeholder="Buscar productos..." [(ngModel)]="searchTerm"
-            name="searchTerm">
-          <button class="btn-dark" type="button" (click)="searchProducts()">Buscar</button>
+            name="searchTerm"><button class="btn btn-primary mb-3" type="button" data-bs-toggle="collapse"
+            data-bs-target="#filters" aria-expanded="false" aria-controls="filters">
+            <i class="fas fa-filter me-2"></i>
+          </button>
+          <a class="btn btn-primary" (click)="searchProducts()">Buscar</a>
         </div>
       </form>
     </div>
   </div>
-<br><br>
-  <section id="categoryWomen" style="background-color: white;">
-    <div class="container" style="background-color: white;">
-      <div class="row h-100" style="background-color: white;">
-        <div class="col-lg-7 mx-auto text-center mb-6">
-          
-          <h5 class="fw-bold fs-3 fs-lg-5 lh-sm mb-1">Comprar por categoría</h5>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-3">
+
+        <div class="collapse" id="filters">
+          <form>
+            <div class="mb-3">
+              <label for="category" class="form-label">Categoría:</label>
+              <select class="form-select" id="category">
+                <option selected>Todas las categorías</option>
+                <option>Hombre</option>
+                <option>Mujer</option>
+                <option>Niños</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="category" class="form-label">Tipo:</label>
+              <select class="form-select" id="category">
+                <option selected>Todos los tipos</option>
+                <option>Ropa</option>
+                <option>Zapatos</option>
+                <option>Accesorios</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="rango" class="form-label">Precio:</label>
+              <div class="d-flex align-items-center">
+                <span class="me-2">$0</span>
+                <input type="range" class="form-range" id="rango" name="rango" min="0" max="1000" step="10">
+                <span class="ms-2">$1000</span>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="brand" class="form-label">Marca:</label>
+              <select class="form-select" id="brand">
+                <option selected>Todas las marcas</option>
+                <option>Nike</option>
+                <option>Adidas</option>
+                <option>Puma</option>
+              </select>
+            </div>
+            <div class="d-flex justify-content-center align-items-center">
+              <button class="btn btn-primary" type="button">Filtrar</button>
+            </div>
+          </form>
         </div>
-        <div class="col-12" style="background-color: white;">
-          <nav style="background-color: white;">
-            <div style="background-color: white;" class="nav nav-tabs majestic-tabs mb-4 justify-content-center" id="nav-tab" role="tablist">
-              <button class="nav-link active" id="nav-women-tab" data-bs-toggle="tab" data-bs-target="#nav-women"
-                type="button" role="tab" aria-controls="nav-women" aria-selected="true">For Women</button>
-              <button class="nav-link" id="nav-men-tab" data-bs-toggle="tab" data-bs-target="#nav-men" type="button"
-                role="tab" aria-controls="nav-men" aria-selected="false">For
-                Men</button>
-            </div>
-            <div class="tab-content text-center" id="nav-tabContent" style="background-color: white;">
-              <div style="background-color: white;" class="tab-pane fade show active" id="nav-women" role="tabpanel" aria-labelledby="nav-women-tab">
-                <ul style="background-color: white;" class="nav nav-pills justify-content-center mb-5" id="pills-tab-women" role="tablist">
-                  <li class="nav-item" role="presentation">
-                    <button class="nav-link active" class="btn-dark btn-block" id="pills-wtshirt-tab" data-bs-toggle="pill"
-                      data-bs-target="#pills-wtshirt" type="button" role="tab" aria-controls="pills-wtshirt"
-                      aria-selected="true">T-Shirt</button>
-                      
-                  </li>
-                  <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="pills-dresses-tab" data-bs-toggle="pill"
-                      data-bs-target="#pills-dresses" type="button" role="tab" aria-controls="pills-dresses"
-                      aria-selected="false">Shirt</button>
-                  </li>
-                  <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="pills-wshoes-tab" data-bs-toggle="pill" data-bs-target="#pills-wshoes"
-                      type="button" role="tab" aria-controls="pills-wshoes" aria-selected="false">Shoes</button>
-                  </li>
-                  <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="pills-wwatch-tab" data-bs-toggle="pill" data-bs-target="#pills-wwatch"
-                      type="button" role="tab" aria-controls="pills-wwatch" aria-selected="false">Watch </button>
-                  </li>
-                  <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="pills-wsunglasses-tab" data-bs-toggle="pill"
-                      data-bs-target="#pills-wsunglasses" type="button" role="tab" aria-controls="pills-wsunglasses"
-                      aria-selected="false">Sunglasses
-                    </button>
-                  </li>
-                  <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="pills-wbagpacks-tab" data-bs-toggle="pill"
-                      data-bs-target="#pills-wbagpacks" type="button" role="tab" aria-controls="pills-wbagpacks"
-                      aria-selected="false">Bagpacks </button>
-                  </li>
-                </ul>
+      </div>
+      <div class="col-lg-9">
+        <br>
+        <h3 class="mb-4">Resultados de búsqueda:</h3>
+
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <div class="card">
+              <img src="https://via.placeholder.com/150" class="card-img-top" alt="...">
+              <div class="card-body justify-content-center align-items-center text-center">
+                <h5 class="card-title mb-0">Producto 1</h5>
+                <h6 class="card-body">Descripción</h6>
+                <p class="card-text">$100</p>
+                  <a routerLink="#" class="btn btn-primary">Agregar al carrito</a>
               </div>
             </div>
-            <div class="tab-content" id="nav-tabContent">
-              <div class="tab-pane fade show active" id="nav-men" role="tabpanel" aria-labelledby="nav-men-tab">
-                <ul class="nav nav-pills justify-content-center mb-5" id="pills-tab-men" role="tablist">
-                  <li class="nav-item" role="presentation">
-                    <button class="nav-link active" id="pills-wtshirt-tab" data-bs-toggle="pill"
-                      data-bs-target="#pills-wtshirt" type="button" role="tab" aria-controls="pills-wtshirt"
-                      aria-selected="true">T-Shirt</button>
-                  </li>
-                  <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="pills-wshoes-tab" data-bs-toggle="pill" data-bs-target="#pills-wshoes"
-                      type="button" role="tab" aria-controls="pills-wshoes" aria-selected="false">Shoes</button>
-                  </li>
-                  <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="pills-wwatch-tab" data-bs-toggle="pill" data-bs-target="#pills-wwatch"
-                      type="button" role="tab" aria-controls="pills-wwatch" aria-selected="false">Watch </button>
-                  </li>
-                  <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="pills-wsunglasses-tab" data-bs-toggle="pill"
-                      data-bs-target="#pills-wsunglasses" type="button" role="tab" aria-controls="pills-wsunglasses"
-                      aria-selected="false">Sunglasses
-                    </button>
-                  </li>
-                </ul>
+          </div>
+          <div class="col-md-4 mb-4">
+            <div class="card">
+              <img src="https://via.placeholder.com/150" class="card-img-top" alt="...">
+              <div class="card-body justify-content-center align-items-center text-center">
+                <h5 class="card-title mb-0">Producto 2</h5>
+                <h6 class="card-body">Descripción</h6>
+                <p class="card-text">$150</p>
+                <a routerLink="#" class="btn btn-primary">Agregar al carrito</a>
               </div>
             </div>
-          </nav>
+          </div>
         </div>
       </div>
     </div>
-  </section>
-  <!-- <div class="row">
-      <div class="col-md-6">
-        <ul class="list-group">
-          <li *ngFor="let product of filteredProducts" class="list-group-item">{{ product.name }}</li>
-        </ul>
-      </div>
-    </div> -->
+  </div>
 
 
   <ul class="row row-cols-2 ">
 
-    <li *ngFor="let product of filteredProducts"
-      class="g-2 text-center list-group-item">{{ product.name }}</li>
+    <li *ngFor="let product of filteredProducts" class="g-2 text-center list-group-item">{{ product.name }}</li>
 
   </ul>
 
