@@ -6,9 +6,9 @@
           <input type="text" class="form-control" placeholder="Buscar productos..." [(ngModel)]="searchTerm"
             name="searchTerm"><button class="btn btn-primary mb-3" type="button" data-bs-toggle="collapse"
             data-bs-target="#filters" aria-expanded="false" aria-controls="filters">
-            <i class="fas fa-filter me-2"></i>
+            <i class="fa fa-filter" aria-hidden="true"></i>
           </button>
-          <a class="btn btn-primary" (click)="searchProducts()">Buscar</a>
+          <a class="btn btn-primary" (click)="searchProducts()"><i class="fa fa-search" aria-hidden="true"></i></a>
         </div>
       </form>
     </div>
@@ -44,6 +44,7 @@
                 <span class="me-2">$0</span>
                 <input type="range" class="form-range" id="rango" name="rango" min="0" max="1000" step="10">
                 <span class="ms-2">$1000</span>
+                
               </div>
             </div>
             <div class="mb-3">
