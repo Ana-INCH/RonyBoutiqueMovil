@@ -1,5 +1,5 @@
 <div class="content-dashboard container">
-    <h1 class="text-center">Boutique</h1>
+    <h1 class="text-center">Inventario</h1>
     <p>Bienvenido al tablero principal, desde aqui puedes tener un control acerca de las diferentes secciones de la
         aplicación.
         Prueba a seleccionar una opción del menu de la izquierda para comenzar</p>
@@ -28,58 +28,72 @@
     <div class="tab-content mt-5" style="margin-bottom: 3rem !important;" id="myTabContent">
         <div class="tab-pane fade show active" id="producto" role="tabpanel" aria-labelledby="producto-tab">
             <!-- @include('private/boutique/clothes/data') -->
-            <app-privateclothes></app-privateclothes>
-
-            <br>
-
-            <div class="text-center">
-                <a class="btn btn-outline-dark my-2 mx-auto" data-bs-toggle="collapse" href="#form_clients"
-                    role="button" aria-expanded="false" aria-controls="form_clients">
+            <div class="text-center my-5">
+                <a class="btn btn-outline-dark my-2 mx-auto" data-bs-toggle="collapse" href="#form_clothes"
+                    role="button" aria-expanded="false" aria-controls="form_clothes" (click)="scrollToEnd()">
                     Agregar Producto
                 </a>
             </div>
-            <div class="collapse  mt-3" id="form_clients">
+            
+            <app-privateclothes></app-privateclothes>
+
+            
+
+            
+            <div class="collapse  mt-3" id="form_clothes">
                 <div class="card card-body">
                     <!-- @include('private/boutique/clothes/create') -->
                     <app-privateclothesform></app-privateclothesform>
                 </div>
             </div>
+
+            
         </div>
 
         <div class="tab-pane fade" id="marca" role="tabpanel" aria-labelledby="marca-tab">
             <!-- @include('private/boutique/trademarks/data') -->
-            <app-privatetrademarks></app-privatetrademarks>
-
-            <div class="text-center">
-                <a class="btn btn-outline-dark my-2 mx-auto" data-bs-toggle="collapse" href="#form_workers"
-                    role="button" aria-expanded="false" aria-controls="form_workers">
+            <div class="text-center my-5">
+                <a class="btn btn-outline-dark my-2 mx-auto" data-bs-toggle="collapse" href="#form_trademarks"
+                    role="button" aria-expanded="false" aria-controls="form_trademarks" (click)="scrollToEnd()">
                     Agregar Marca
                 </a>
             </div>
-            <div class="collapse mt-3" id="form_workers">
+            
+            <app-privatetrademarks></app-privatetrademarks>
+
+            
+            
+            <div class="collapse mt-3" id="form_trademarks">
                 <div class="card card-body">
                     <!-- @include('private/boutique/trademarks/create') -->
                     <app-privatetrademarksform></app-privatetrademarksform>
                 </div>
             </div>
+
+            
         </div>
 
         <div class="tab-pane fade" id="tipoproducto" role="tabpanel" aria-labelledby="tipoproducto-tab">
             <!-- @include('private/boutique/type_clothes/data') -->
-            <app-privatetypeclothes></app-privatetypeclothes>
-
-            <div class="text-center">
-                <a class="btn btn-outline-dark my-2 mx-auto" data-bs-toggle="collapse" href="#form_admins" role="button"
-                    aria-expanded="false" aria-controls="form_admins">
+            <div class="text-center my-5">
+                <a class="btn btn-outline-dark my-2 mx-auto" data-bs-toggle="collapse" href="#form_typeclothes"
+                    role="button" aria-expanded="false" aria-controls="form_typeclothes" (click)="scrollToEnd()">
                     Agregar Categoría
                 </a>
             </div>
-            <div class="collapse mt-3" id="form_admins">
+            
+            <app-privatetypeclothes></app-privatetypeclothes>
+
+            
+            
+            <div class="collapse mt-3" id="form_typeclothes">
                 <div class="card card-body">
                     <!-- @include('private/boutique/type_clothes/create') -->
                     <app-privatetypeclothesform></app-privatetypeclothesform>
                 </div>
             </div>
+
+            
         </div>
     </div>
 
