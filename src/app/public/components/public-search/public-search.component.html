@@ -44,7 +44,7 @@
                 <span class="me-2">$0</span>
                 <input type="range" class="form-range" id="rango" name="rango" min="0" max="1000" step="10">
                 <span class="ms-2">$1000</span>
-                
+
               </div>
             </div>
             <div class="mb-3">
@@ -69,23 +69,38 @@
         <div class="row">
           <div class="col-md-4 mb-4">
             <div class="card">
-              <img src="https://via.placeholder.com/150" class="card-img-top" alt="...">
-              <div class="card-body justify-content-center align-items-center text-center">
-                <h5 class="card-title mb-0">Producto 1</h5>
-                <h6 class="card-body">Descripción</h6>
-                <p class="card-text">$100</p>
-                  <a routerLink="#" class="btn btn-primary">Agregar al carrito</a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 mb-4">
-            <div class="card">
-              <img src="https://via.placeholder.com/150" class="card-img-top" alt="...">
-              <div class="card-body justify-content-center align-items-center text-center">
-                <h5 class="card-title mb-0">Producto 2</h5>
-                <h6 class="card-body">Descripción</h6>
-                <p class="card-text">$150</p>
-                <a routerLink="#" class="btn btn-primary">Agregar al carrito</a>
+              <div class="card h-100 border-0 shadow-sm">
+                <img src="../../../../assets/img/gallery/footwear.png" class="card-img-top rounded-3" alt="Novedad 3">
+                <div class="card-body">
+                  <div class="card-body justify-content-center align-items-center text-center">
+                    <h5 class="card-title text-center mb-3">Vestido Estampado</h5>
+                    <p class="card-text text-muted mb-2">Descripción del vestido estampado.</p>
+                    <div class="mb-3">
+                      <label for="category" class="form-label">Tallas Disponibles:</label>
+                      <select class="form-select" id="category">
+                        <option selected>Seleccionar talla</option>
+                        <option>Talla: S, Disponible: 10</option>
+                        <option>Talla: M, Disponible: 10</option>
+                        <option>Talla: L, Disponible: 10</option>
+                        <option>Talla: XL, Disponible: 10</option>
+                      </select>
+                    </div>
+                    <div class="mb-3">
+                      <label for="category" class="form-label">Colores Disponibles:</label>
+                      <select class="form-select" id="category">
+                        <option selected>Seleccionar color</option>
+                        <option>Azul</option>
+                        <option>Amarillo</option>
+                        <option>Rosa</option>
+                      </select>
+                    </div>
+                    <p class="card-text text-center fs-4">Precio: $129</p>
+                    <div class="d-grid gap-2">
+                      <a routerLink="#" class="btn btn-primary">Agregar al carrito</a>
+                      <a routerLink="#" class="btn btn-primary">Agregar a favoritos</a>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

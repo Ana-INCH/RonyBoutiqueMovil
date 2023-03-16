@@ -1,7 +1,7 @@
 <div class="container my-5">
   <div class="row justify-content-center">
     <div class="col-md-8">
-    <br>
+      <br>
       <div class="card">
         <div class="card-header">
           <h3 class="text-center">Información del Perfil</h3>
@@ -22,15 +22,17 @@
         </div>
       </div>
     </div>
-    
-  <h4 *ngIf="success" class="success-message text-center">Cambios guardados con éxito.</h4>
+
+    <h4 *ngIf="success" class="success-message text-center">Cambios guardados con éxito.</h4>
   </div>
   <div class="row justify-content-center mt-3">
     <div class="col-md-8 text-center">
-      <button class="btn btn-dark btn-lg btn-block mx-3" (click)="toggleForm()">
-        {{isEditing ? 'Cancelar edición' : 'Editar perfil'}}
-      </button>
-      <button class="btn btn-dark btn-lg btn-block" type="button">Cerrar Sesión</button>
+      <div class="d-grid gap-3">
+        <button class="btn btn-dark btn-lg btn-block mx-3" (click)="toggleForm()">
+          {{isEditing ? 'Cancelar edición' : 'Editar perfil'}}
+        </button>
+        <button class="btn btn-dark btn-lg btn-block mx-3" type="button">Cerrar Sesión</button>
+      </div>
     </div>
   </div>
   <div *ngIf="isEditing">
@@ -68,8 +70,10 @@
             </div>
           </div>
           <div class="col-md-8 text-center">
-            <button class="btn btn-dark btn-lg btn-block" type="button" (click)="saveChanges()">Guardar
-              cambios</button>
+            <div class="d-grid gap-3">
+              <button class="btn btn-dark btn-lg btn-block mx-3" type="button" (click)="saveChanges()">Guardar
+                cambios</button>
+            </div>
           </div>
         </form>
       </div>
