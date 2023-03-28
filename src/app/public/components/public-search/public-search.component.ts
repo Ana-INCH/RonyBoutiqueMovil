@@ -1,11 +1,7 @@
 import { Component } from '@angular/core';
-
-interface Product {
-  name: string;
-  category: string;
-  price: number;
-  description: string;
-}
+import { InventarioService } from 'src/app/services/inventario.service';
+import { MarcasService } from 'src/app/services/marcas.service';
+import { CategoriasService } from 'src/app/services/categorias.service';
 
 @Component({
   selector: 'app-public-search',
@@ -14,20 +10,34 @@ interface Product {
 })
 
 export class PublicSearchComponent {
-  searchTerm: string = '';
-  products: Product[] = [
-    { name: 'Producto 1', category: 'Categoría 1', price: 12, description: "Description",  },
-    { name: 'Producto 2', category: 'Categoría 2', price: 12, description: "Description",  },
-    { name: 'Producto 3', category: 'Categoría 1', price: 12, description: "Description",  },
-    { name: 'Producto 4', category: 'Categoría 3', price: 12, description: "Description",  },
-    { name: 'Producto 5', category: 'Categoría 2', price: 12, description: "Description",  },
-    { name: 'Producto 6', category: 'Categoría 3', price: 12, description: "Description",  }
-  ];
-  filteredProducts: Product[] = [];
+  productos: any;
+  marcas: any;
+  categorias: any;
+  marca={name:""}
 
-  searchProducts() {
-    this.filteredProducts = this.products.filter(product => {
-      return product.name.toLowerCase().includes(this.searchTerm.toLowerCase());
-    });
+  constructor(private inventarioService: InventarioService, private marcasService: MarcasService, private categoriasService: CategoriasService) { }
+  ngOnInit() {
+    this.inventarioService.getProductos().subscribe(
+      (data) => {
+        this.productos = data.Clothes;
+      }
+    )
+    this.marcasService.getMarcas().subscribe(
+      (data) => {
+        this.marcas = data.trademarks;
+      }
+    )
+    this.categoriasService.getCategorias().subscribe(
+      (data) => {
+        this.categorias = data.categorys;
+      }
+    )
+  }
+  filtrar(marca: string) {
+    this.inventarioService.getProductoByMarca(marca).subscribe(
+      (data) => {
+        this.productos = data.Clothes;
+      }
+    )
   }
 }

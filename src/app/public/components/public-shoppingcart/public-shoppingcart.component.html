@@ -24,40 +24,40 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
+                    <tr *ngFor="let item of items">
                         <td data-th="Product">
                             <div class="row">
                                 <div class="col-md-3 text-left">
-                                    <img src="#" alt="" class="img-fluid d-none d-md-block rounded mb-2 shadow ">
+                                    <img src="{{ item.product.image }}" alt=""
+                                        class="img-fluid d-none d-md-block rounded mb-2 shadow ">
                                 </div>
                                 <div class="col-md-9 text-left mt-sm-2">
-                                    <h4>Nombre</h4>
-                                    <p class="font-weight-light">Descripción</p>
-                                    <p class="font-weight-light">Talla</p>
+                                    <h4>Nombre: {{ item.product.name }}</h4>
+                                    <p class="font-weight-light">Talla: {{ item.product.size }}</p>
                                 </div>
                             </div>
                         </td>
-                        <td data-th="Price_u">$</td>
+                        <td data-th="Price_u">$ {{ item.product.price }}</td>
 
-                        <td data-th="Price">$</td>
+                        <td data-th="Price">$ {{ item.product.price * item.quantity }}</td>
 
                         <td data-th="Quantity">
                             <form action="#" class="row" method="POST">
                                 <div class="col-xl-5 mb-2">
                                     <input type="hidden" name="id" value="#">
                                     <input type="number" name="quantity" class="form-control text-center w-100"
-                                        value="#">
+                                        value="{{ item.quantity }}">
                                 </div>
                                 <div class="col-xl mb-2">
                                     <button type="submit"
                                         class="btn btn-outline-dark border-secondary  w-100 btn-md mb-2">
-                                        <i class="fa fa-refresh" aria-hidden="true">Refrescar</i>
+                                        <i class="fa fa-refresh" aria-hidden="true"></i>Refrescar
                                     </button>
                                 </div>
                             </form>
                             <div class="col-xl mb-2">
                                 <button class="btn btn-outline-dark border-secondary  w-100 btn-md mb-2">
-                                    <i class="fa fa-trash" aria-hidden="true">Borrar</i>
+                                    <i class="fa fa-trash" aria-hidden="true"></i>Borrar
                                 </button>
                             </div>
                         </td>
@@ -65,7 +65,7 @@
                     </tr>
 
                 </tbody>
-                
+
             </table>
             <a href="#" class="float-end">
                 <button class="btn btn-dark"><i class="fa fa-trash-o" aria-hidden="true"></i>&nbsp; Vaciar
@@ -74,15 +74,15 @@
             <br><br><br>
             <div class="row ">
                 <div class="col-md-4 text-center">
-                    <h4>Subtotal:</h4>
+                    <h4>Subtotal: ${{ subtotal }}</h4>
                     <h1></h1>
                 </div>
                 <div class="col-md-4 text-center">
-                    <h4>IVA:</h4>
+                    <h4>IVA: ${{ iva }}</h4>
                     <h1></h1>
                 </div>
                 <div class="col-md-4 text-center">
-                    <h4>Total:</h4>
+                    <h4>Total: ${{ total }}</h4>
                     <h1></h1>
                 </div>
             </div>

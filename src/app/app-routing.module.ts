@@ -3,7 +3,6 @@ import { RouterModule, Routes } from '@angular/router';
 import { PrivateboutiqueComponent } from './private/sections/privateboutique/privateboutique.component';
 import { PrivateinicioComponent } from './private/sections/privateinicio/privateinicio.component';
 import { PrivateiotComponent } from './private/sections/privateiot/privateiot.component';
-import { PublicCardComponent } from './public/components/public-card/public-card.component';
 import { PublicCollectionComponent } from './public/components/public-collection/public-collection.component';
 import { PublicFavoritesComponent } from './public/components/public-favorites/public-favorites.component';
 import { PublicGiftguideComponent } from './public/components/public-giftguide/public-giftguide.component';
@@ -33,7 +32,6 @@ const routes: Routes = [
   //Componentes:
   { path: "shoppingcart", component: PublicShoppingcartComponent },
   { path: "favorites", component: PublicFavoritesComponent },
-  { path: "card", component: PublicCardComponent },
   //[PublicUrlGuard]
   //Paginas:canActivate:
   { path: "index", component: PublicIndexComponent },

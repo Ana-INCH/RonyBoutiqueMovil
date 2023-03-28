@@ -7,7 +7,6 @@ import { AppComponent } from './app.component';
 import { PrivateheaderComponent } from './private/template/privateheader/privateheader.component';
 import { PrivatenavbarComponent } from './private/template/privatenavbar/privatenavbar.component';
 import { PrivateinicioComponent } from './private/sections/privateinicio/privateinicio.component';
-import { PublicCardComponent } from './public/components/public-card/public-card.component';
 import { PublicFavoritesComponent } from './public/components/public-favorites/public-favorites.component';
 import { PublicShoppingcartComponent } from './public/components/public-shoppingcart/public-shoppingcart.component';
 import { PublicClientComponent } from './public/pages/public-client/public-client.component';
@@ -21,7 +20,6 @@ import { PrivateclothesComponent } from './private/sections/privateboutique/subc
 import { PrivatetrademarksComponent } from './private/sections/privateboutique/subcomponents/privatetrademarks/privatetrademarks.component';
 import { PrivatetypeclothesComponent } from './private/sections/privateboutique/subcomponents/privatetypeclothes/privatetypeclothes.component';
 import { PublicSearchComponent } from './public/components/public-search/public-search.component';
-import { PublicItemComponent } from './public/components/public-item/public-item.component';
 import { PublicUserService } from './services/public-user.service';
 import { PublicProductService } from './services/public-product.service';
 import { PrivateclothesformComponent } from './private/sections/privateboutique/subcomponents/privateclothesform/privateclothesform.component';
@@ -33,6 +31,7 @@ import { PublicHeaderComponent } from './public/template/public-header/public-he
 import { PublicCollectionComponent } from './public/components/public-collection/public-collection.component';
 import { PublicGiftguideComponent } from './public/components/public-giftguide/public-giftguide.component';
 import { PublicNewsComponent } from './public/components/public-news/public-news.component';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [
@@ -40,7 +39,6 @@ import { PublicNewsComponent } from './public/components/public-news/public-news
     PrivateheaderComponent,
     PrivatenavbarComponent,
     PrivateinicioComponent,
-    PublicCardComponent,
     PublicFavoritesComponent,
     PublicShoppingcartComponent,
     PublicClientComponent,
@@ -54,7 +52,6 @@ import { PublicNewsComponent } from './public/components/public-news/public-news
     PrivatetrademarksComponent,
     PrivatetypeclothesComponent,
     PublicSearchComponent,
-    PublicItemComponent,
     PrivateclothesformComponent,
     PrivatetypeclothesformComponent,
     PrivatetrademarksformComponent,
@@ -68,7 +65,8 @@ import { PublicNewsComponent } from './public/components/public-news/public-news
   imports: [
     BrowserModule,
     AppRoutingModule,
-    FormsModule
+    FormsModule,
+    HttpClientModule
   ],
   providers: [
     PublicUserService,

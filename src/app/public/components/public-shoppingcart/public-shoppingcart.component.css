@@ -1,6 +1,7 @@
 .btn-dark{
   background-color: #000000;
 }
-* {
+
+* :not(i) {
   font-family: Century Gothic, sans-serif;
 }

@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { PublicCollectionComponent } from './public-collection.component';
 
 describe('PublicCollectionComponent', () => {

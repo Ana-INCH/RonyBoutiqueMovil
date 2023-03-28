@@ -3,12 +3,12 @@
     <div class="col-md-6" style="background-color: white;">
       <form>
         <div class="input-group mb-3">
-          <input type="text" class="form-control" placeholder="Buscar productos..." [(ngModel)]="searchTerm"
-            name="searchTerm"><button class="btn btn-primary mb-3" type="button" data-bs-toggle="collapse"
-            data-bs-target="#filters" aria-expanded="false" aria-controls="filters">
+          <input type="text" class="form-control" placeholder="Buscar productos..." name="searchTerm"><button
+            class="btn btn-primary btn-gray" type="button" data-bs-toggle="collapse" data-bs-target="#filters"
+            aria-expanded="false" aria-controls="filters">
             <i class="fa fa-filter" aria-hidden="true"></i>
           </button>
-          <a class="btn btn-primary" (click)="searchProducts()"><i class="fa fa-search" aria-hidden="true"></i></a>
+          <a class="btn btn-primary"><i class="fa fa-search" aria-hidden="true"></i></a>
         </div>
       </form>
     </div>
@@ -24,40 +24,30 @@
               <label for="category" class="form-label">Categoría:</label>
               <select class="form-select" id="category">
                 <option selected>Todas las categorías</option>
-                <option>Hombre</option>
-                <option>Mujer</option>
-                <option>Niños</option>
+                <ng-container *ngFor="let categoria of categorias">
+                  <option value="{{ categoria.name }}">{{ categoria.name }}</option>
+                </ng-container>
               </select>
             </div>
-            <div class="mb-3">
-              <label for="category" class="form-label">Tipo:</label>
-              <select class="form-select" id="category">
-                <option selected>Todos los tipos</option>
-                <option>Ropa</option>
-                <option>Zapatos</option>
-                <option>Accesorios</option>
-              </select>
-            </div>
-            <div class="mb-3">
+            <!-- <div class="mb-3">
               <label for="rango" class="form-label">Precio:</label>
               <div class="d-flex align-items-center">
                 <span class="me-2">$0</span>
                 <input type="range" class="form-range" id="rango" name="rango" min="0" max="1000" step="10">
                 <span class="ms-2">$1000</span>
-
               </div>
-            </div>
+            </div> -->
             <div class="mb-3">
               <label for="brand" class="form-label">Marca:</label>
-              <select class="form-select" id="brand">
+              <select class="form-select" id="brand" [(ngModel)]="marca.name">
                 <option selected>Todas las marcas</option>
-                <option>Nike</option>
-                <option>Adidas</option>
-                <option>Puma</option>
+                <ng-container *ngFor="let marca of marcas">
+                  <option value="{{ marca.name }}">{{ marca.name }}</option>
+                </ng-container>
               </select>
             </div>
             <div class="d-flex justify-content-center align-items-center">
-              <button class="btn btn-primary" type="button">Filtrar</button>
+              <button class="btn btn-primary" type="button" (click)="filtrar(marca.name)">Filtrar</button>
             </div>
           </form>
         </div>
@@ -67,53 +57,41 @@
         <h3 class="mb-4">Resultados de búsqueda:</h3>
 
         <div class="row">
-          <div class="col-md-4 mb-4">
-            <div class="card">
-              <div class="card h-100 border-0 shadow-sm">
-                <img src="../../../../assets/img/gallery/footwear.png" class="card-img-top rounded-3" alt="Novedad 3">
-                <div class="card-body">
-                  <div class="card-body justify-content-center align-items-center text-center">
-                    <h5 class="card-title text-center mb-3">Vestido Estampado</h5>
-                    <p class="card-text text-muted mb-2">Descripción del vestido estampado.</p>
-                    <div class="mb-3">
-                      <label for="category" class="form-label">Tallas Disponibles:</label>
-                      <select class="form-select" id="category">
-                        <option selected>Seleccionar talla</option>
-                        <option>Talla: S, Disponible: 10</option>
-                        <option>Talla: M, Disponible: 10</option>
-                        <option>Talla: L, Disponible: 10</option>
-                        <option>Talla: XL, Disponible: 10</option>
-                      </select>
-                    </div>
-                    <div class="mb-3">
-                      <label for="category" class="form-label">Colores Disponibles:</label>
-                      <select class="form-select" id="category">
-                        <option selected>Seleccionar color</option>
-                        <option>Azul</option>
-                        <option>Amarillo</option>
-                        <option>Rosa</option>
-                      </select>
-                    </div>
-                    <p class="card-text text-center fs-4">Precio: $129</p>
-                    <div class="d-grid gap-2">
-                      <a routerLink="#" class="btn btn-primary">Agregar al carrito</a>
-                      <a routerLink="#" class="btn btn-primary">Agregar a favoritos</a>
+          <ng-container *ngFor="let producto of productos">
+            <div class="col-md-4 mb-4">
+              <div class="card">
+                <div class="card h-100 border-0 shadow-sm">
+                  <img src="{{producto.image}}" class="card-img-top rounded-3 p-3">
+                  <div class="card-body">
+                    <div class="card-body justify-content-center align-items-center text-center">
+                      <h5 class="card-title text-center mb-3">{{producto.name}}</h5>
+                      <p class="card-text text-muted mb-2">{{producto.description}}</p>
+                      <div class="mb-3">
+                        <label for="category" class="form-label">Tallas Disponibles:</label>
+                        <select class="form-select" id="category">
+                          <option selected>Seleccionar talla</option>
+                          <ng-container *ngFor="let talla of producto.size">
+                            <option value="{{ talla.name }}">Talla: {{ talla.name }}, Disponible: {{ talla.quantity }}
+                            </option>
+                          </ng-container>
+                        </select>
+                      </div>
+                      <div>
+                        <input type="number" class="form-control" placeholder="Agregar cantidad...">
+                      </div>
+                      <p class="card-text text-center fs-4">$ {{producto.price}}</p>
+                      <div class="d-grid gap-2">
+                        <a routerLink="#" class="btn btn-primary">Agregar al carrito</a>
+                        <a routerLink="#" class="btn btn-primary">Agregar a favoritos</a>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
+          </ng-container>
         </div>
       </div>
     </div>
   </div>
-
-
-  <ul class="row row-cols-2 ">
-
-    <li *ngFor="let product of filteredProducts" class="g-2 text-center list-group-item">{{ product.name }}</li>
-
-  </ul>
-
 </div>

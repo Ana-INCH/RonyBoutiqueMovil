@@ -3,186 +3,140 @@
   <h1 class="text-center mb-5"><br>Guía de Regalos</h1>
 
   <ul class="nav nav-pills mb-4 justify-content-center" id="pills-tab" role="tablist">
-    <li class="nav-item">
-      <button class="nav-link active" id="pills-hombres-tab" data-bs-toggle="pill" data-bs-target="#pills-hombres"
-        type="button" role="tab" aria-controls="pills-hombres" aria-selected="true">Regalos para Hombres</button>
-    </li>
-    <li class="nav-item">
-      <button class="nav-link" id="pills-mujeres-tab" data-bs-toggle="pill" data-bs-target="#pills-mujeres"
-        type="button" role="tab" aria-controls="pills-mujeres" aria-selected="false">Regalos para Mujeres</button>
-    </li>
-    <li class="nav-item">
-      <button class="nav-link" id="pills-ninos-tab" data-bs-toggle="pill" data-bs-target="#pills-ninos" type="button"
-        role="tab" aria-controls="pills-ninos" aria-selected="false">Regalos para Niños</button>
-    </li>
+    <div class="d-grid gap-0.5 text-center">
+      <li class="nav-item">
+        <button class="nav-link active flex-row my-2" id="pills-hombres-tab" data-bs-toggle="pill"
+          data-bs-target="#pills-hombres" type="button" class="btn btn-primary" (click)="filtrar('hombres')" role="tab"
+          aria-controls="pills-hombres" aria-selected="true">Regalos para Hombres</button>
+      </li>
+      <br>
+      <li class="nav-item">
+        <button class="nav-link flex-row my-2" id="pills-mujeres-tab" data-bs-toggle="pill"
+          data-bs-target="#pills-mujeres" type="button" class="btn btn-primary" (click)="filtrar('Mujer')" role="tab"
+          aria-controls="pills-mujeres" aria-selected="false">Regalos para Mujeres</button>
+      </li>
+      <br>
+      <li class="nav-item">
+        <button class="nav-link flex-row my-2" id="pills-ninos-tab" data-bs-toggle="pill" data-bs-target="#pills-ninos"
+          type="button" class="btn btn-primary" (click)="filtrar('Niños y Niñas')" role="tab"
+          aria-controls="pills-ninos" aria-selected="false">Regalos
+          para Niños</button>
+      </li>
+    </div>
   </ul>
 
   <div class="tab-content" id="pills-tabContent">
     <div class="tab-pane fade show active" id="pills-hombres" role="tabpanel" aria-labelledby="pills-hombres-tab">
       <div class="row">
-        <div class="col-md-4 mb-4">
-          <div class="card">
-            <div class="card h-100 border-0 shadow-sm">
-              <img src="../../../../assets/img/gallery/footwear.png" class="card-img-top rounded-3" alt="Novedad 3">
-              <div class="card-body">
-                <div class="card-body justify-content-center align-items-center text-center">
-                  <h5 class="card-title text-center mb-3">Vestido Estampado</h5>
-                  <p class="card-text text-muted mb-2">Descripción del vestido estampado.</p>
-                  <div class="mb-3">
-                    <label for="category" class="form-label">Tallas Disponibles:</label>
-                    <select class="form-select" id="category">
-                      <option selected>Seleccionar talla</option>
-                      <option>Talla: S, Disponible: 10</option>
-                      <option>Talla: M, Disponible: 10</option>
-                      <option>Talla: L, Disponible: 10</option>
-                      <option>Talla: XL, Disponible: 10</option>
-                    </select>
-                  </div>
-                  <div class="mb-3">
-                    <label for="category" class="form-label">Colores Disponibles:</label>
-                    <select class="form-select" id="category">
-                      <option selected>Seleccionar talla</option>
-                      <option>Azul</option>
-                      <option>Amarillo</option>
-                      <option>Rosa</option>
-                    </select>
-                  </div>
-                  <p class="card-text text-center fs-4">Precio: $129</p>
-                  <div class="d-grid gap-2">
-                    <a routerLink="#" class="btn btn-primary">Agregar al carrito</a>
-                    <a routerLink="#" class="btn btn-primary">Agregar a favoritos</a>
+        <ng-container *ngFor="let producto of productos">
+          <div class="col-md-4 mb-4">
+            <div class="card">
+              <div class="card h-100 border-0 shadow-sm">
+                <img src="{{producto.image}}" class="card-img-top rounded-3 p-3">
+                <div class="card-body">
+                  <div class="card-body justify-content-center align-items-center text-center">
+                    <h5 class="card-title text-center mb-3">{{producto.name}}</h5>
+                    <p class="card-text text-muted mb-2">{{producto.description}}</p>
+                    <div class="mb-3">
+                      <label for="category" class="form-label">Tallas Disponibles:</label>
+                      <select class="form-select" id="category">
+                        <option selected>Seleccionar talla</option>
+                        <ng-container *ngFor="let talla of producto.size">
+                          <option value="{{ talla.name }}">Talla: {{ talla.name }}, Disponible: {{ talla.quantity }}
+                          </option>
+                        </ng-container>
+                      </select>
+                    </div>
+                    <div>
+                      <input type="number" class="form-control" placeholder="Agregar cantidad...">
+                    </div>
+                    <p class="card-text text-center fs-4">$ {{producto.price}}</p>
+                    <div class="d-grid gap-2">
+                      <a routerLink="#" class="btn btn-primary">Agregar al carrito</a>
+                      <a routerLink="#" class="btn btn-primary">Agregar a favoritos</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-        <!-- Más regalos para hombres aquí -->
+        </ng-container>
       </div>
     </div>
+
     <div class="tab-pane fade" id="pills-mujeres" role="tabpanel" aria-labelledby="pills-mujeres-tab">
       <div class="row">
-        <div class="col-md-4 mb-4">
-          <div class="card">
-            <div class="card h-100 border-0 shadow-sm">
-              <img src="../../../../assets/img/gallery/footwear.png" class="card-img-top rounded-3" alt="Novedad 3">
-              <div class="card-body">
-                <div class="card-body justify-content-center align-items-center text-center">
-                  <h5 class="card-title text-center mb-3">Vestido Estampado</h5>
-                  <p class="card-text text-muted mb-2">Descripción del vestido estampado.</p>
-                  <div class="mb-3">
-                    <label for="category" class="form-label">Tallas Disponibles:</label>
-                    <select class="form-select" id="category">
-                      <option selected>Seleccionar talla</option>
-                      <option>Talla: S, Disponible: 10</option>
-                      <option>Talla: M, Disponible: 10</option>
-                      <option>Talla: L, Disponible: 10</option>
-                      <option>Talla: XL, Disponible: 10</option>
-                    </select>
-                  </div>
-                  <div class="mb-3">
-                    <label for="category" class="form-label">Colores Disponibles:</label>
-                    <select class="form-select" id="category">
-                      <option selected>Seleccionar color</option>
-                      <option>Azul</option>
-                      <option>Amarillo</option>
-                      <option>Rosa</option>
-                    </select>
-                  </div>
-                  <p class="card-text text-center fs-4">Precio: $129</p>
-                  <div class="d-grid gap-2">
-                    <a routerLink="#" class="btn btn-primary">Agregar al carrito</a>
-                    <a routerLink="#" class="btn btn-primary">Agregar a favoritos</a>
+        <ng-container *ngFor="let producto of productos">
+          <div class="col-md-4 mb-4">
+            <div class="card">
+              <div class="card h-100 border-0 shadow-sm">
+                <img src="{{producto.image}}" class="card-img-top rounded-3 p-3">
+                <div class="card-body">
+                  <div class="card-body justify-content-center align-items-center text-center">
+                    <h5 class="card-title text-center mb-3">{{producto.name}}</h5>
+                    <p class="card-text text-muted mb-2">{{producto.description}}</p>
+                    <div class="mb-3">
+                      <label for="category" class="form-label">Tallas Disponibles:</label>
+                      <select class="form-select" id="category">
+                        <option selected>Seleccionar talla</option>
+                        <ng-container *ngFor="let talla of producto.size">
+                          <option value="{{ talla.name }}">Talla: {{ talla.name }}, Disponible: {{ talla.quantity }}
+                          </option>
+                        </ng-container>
+                      </select>
+                    </div>
+                    <div>
+                      <input type="number" class="form-control" placeholder="Agregar cantidad...">
+                    </div>
+                    <p class="card-text text-center fs-4">$ {{producto.price}}</p>
+                    <div class="d-grid gap-2">
+                      <a routerLink="#" class="btn btn-primary">Agregar al carrito</a>
+                      <a routerLink="#" class="btn btn-primary">Agregar a favoritos</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-
-        <div class="col-md-4 mb-4">
-          <div class="card">
-            <div class="card h-100 border-0 shadow-sm">
-              <img src="../../../../assets/img/gallery/footwear.png" class="card-img-top rounded-3" alt="Novedad 3">
-              <div class="card-body">
-                <div class="card-body justify-content-center align-items-center text-center">
-                  <h5 class="card-title text-center mb-3">Vestido Estampado</h5>
-                  <p class="card-text text-muted mb-2">Descripción del vestido estampado.</p>
-                  <div class="mb-3">
-                    <label for="category" class="form-label">Tallas Disponibles:</label>
-                    <select class="form-select" id="category">
-                      <option selected>Seleccionar talla</option>
-                      <option>Talla: S, Disponible: 10</option>
-                      <option>Talla: M, Disponible: 10</option>
-                      <option>Talla: L, Disponible: 10</option>
-                      <option>Talla: XL, Disponible: 10</option>
-                    </select>
-                  </div>
-                  <div class="mb-3">
-                    <label for="category" class="form-label">Colores Disponibles:</label>
-                    <select class="form-select" id="category">
-                      <option selected>Seleccionar color</option>
-                      <option>Azul</option>
-                      <option>Amarillo</option>
-                      <option>Rosa</option>
-                    </select>
-                  </div>
-                  <p class="card-text text-center fs-4">Precio: $129</p>
-                  <div class="d-grid gap-2">
-                    <a routerLink="#" class="btn btn-primary">Agregar al carrito</a>
-                    <a routerLink="#" class="btn btn-primary">Agregar a favoritos</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Más regalos para mujeres aquí -->
+        </ng-container>
       </div>
     </div>
 
     <div class="tab-pane fade" id="pills-ninos" role="tabpanel" aria-labelledby="pills-ninos-tab">
       <div class="row">
-        <div class="col-md-4 mb-4">
-          <div class="card">
-            <div class="card h-100 border-0 shadow-sm">
-              <img src="../../../../assets/img/gallery/footwear.png" class="card-img-top rounded-3" alt="Novedad 3">
-              <div class="card-body">
-                <div class="card-body justify-content-center align-items-center text-center">
-                  <h5 class="card-title text-center mb-3">Vestido Estampado</h5>
-                  <p class="card-text text-muted mb-2">Descripción del vestido estampado.</p>
-                  <div class="mb-3">
-                    <label for="category" class="form-label">Tallas Disponibles:</label>
-                    <select class="form-select" id="category">
-                      <option selected>Seleccionar talla</option>
-                      <option>Talla: S, Disponible: 10</option>
-                      <option>Talla: M, Disponible: 10</option>
-                      <option>Talla: L, Disponible: 10</option>
-                      <option>Talla: XL, Disponible: 10</option>
-                    </select>
-                  </div>
-                  <div class="mb-3">
-                    <label for="category" class="form-label">Colores Disponibles:</label>
-                    <select class="form-select" id="category">
-                      <option selected>Seleccionar color</option>
-                      <option>Azul</option>
-                      <option>Amarillo</option>
-                      <option>Rosa</option>
-                    </select>
-                  </div>
-                  <p class="card-text text-center fs-4">Precio: $129</p>
-                  <div class="d-grid gap-2">
-                    <a routerLink="#" class="btn btn-primary">Agregar al carrito</a>
-                    <a routerLink="#" class="btn btn-primary">Agregar a favoritos</a>
+        <ng-container *ngFor="let producto of productos">
+          <div class="col-md-4 mb-4">
+            <div class="card">
+              <div class="card h-100 border-0 shadow-sm">
+                <img src="{{producto.image}}" class="card-img-top rounded-3 p-3">
+                <div class="card-body">
+                  <div class="card-body justify-content-center align-items-center text-center">
+                    <h5 class="card-title text-center mb-3">{{producto.name}}</h5>
+                    <p class="card-text text-muted mb-2">{{producto.description}}</p>
+                    <div class="mb-3">
+                      <label for="category" class="form-label">Tallas Disponibles:</label>
+                      <select class="form-select" id="category">
+                        <option selected>Seleccionar talla</option>
+                        <ng-container *ngFor="let talla of producto.size">
+                          <option value="{{ talla.name }}">Talla: {{ talla.name }}, Disponible: {{ talla.quantity }}
+                          </option>
+                        </ng-container>
+                      </select>
+                    </div>
+                    <div>
+                      <input type="number" class="form-control" placeholder="Agregar cantidad...">
+                    </div>
+                    <p class="card-text text-center fs-4">$ {{producto.price}}</p>
+                    <div class="d-grid gap-2">
+                      <a routerLink="#" class="btn btn-primary">Agregar al carrito</a>
+                      <a routerLink="#" class="btn btn-primary">Agregar a favoritos</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-
-        <!-- Más regalos para niños aquí -->
+        </ng-container>
       </div>
     </div>
   </div>
