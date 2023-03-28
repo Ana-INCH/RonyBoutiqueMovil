@@ -1,95 +1,139 @@
-<div class="table-responsive bg-white shadow p-1 rounded" style="max-height: 350px;">
+<div *ngIf="isSearching == false" id="tableboutique" class="table-responsive bg-white shadow px-1 pb-1 rounded notExpand">
     <table class="table table-hover " >
-        <thead class="">
-            <th>
+        <thead class="position-sticky top-0 bg-white shadow-sm rounded ">
+            <th class="position-sticky top-0 bg-white">
                 #
             </th>
-            <th>
+            <th class="position-sticky top-0 bg-white">
                 Marca
             </th>
-            <th>
-                Tipo de producto
-            </th>
-            <th>
+            <th class="position-sticky top-0 bg-white">
                 Categoría
             </th>
-            <th>
+            <th class="position-sticky top-0 bg-white table-name">
                 Nombre
             </th>
-            <th>
+            <th class="position-sticky top-0 bg-white table-description">
                 Descripción
             </th>
-            <th>
+            <th class="position-sticky top-0 bg-white">
                 Imagen
             </th>
-            <th>
-                Talla
-            </th>
-            <th>
-                Cantidad
+            <th class="position-sticky top-0 bg-white">
+                Talla y Cantidad en inventario
             </th>
 
-            <th colspan="2">
+            <th class="position-sticky top-0 bg-white">
                 Acciones
+            </th>
+
+            <th class="">
+                <button class="btn btn-outline-dark btn-lg me-3 pt-1 " (click)="refreshTable()"><i
+                        class='bx bx-refresh align-middle'></i></button>
+                <button class="btn btn-outline-dark btn-lg ms-3 pt-1 " (click)="sortTable()"><i
+                        class='bx bx-sort align-middle'></i></button>
+            </th>
+        </thead>
+        <tbody>
+            <tr *ngFor="let producto of productos; let i = index">
+                <td *ngIf="sort == false">{{ i+1 }}</td>
+                <td *ngIf="sort == true">{{ productos.length - i }}</td>
+                <td>{{ producto.trademark }}</td>
+                <td>
+                    <div *ngFor="let categoria of producto.category">
+                        {{ categoria.name }}
+                    </div>
+                </td>
+                <td class="table-name">{{ producto.name }}</td>
+                <td class="table-description">{{ producto.description }}</td>
+                <td>
+                    <img src="{{ producto.image }}" alt="" style="max-width: 150px;">
+                </td>
+                <td>
+                    <div *ngFor="let size of producto.size">
+                        {{ size.name }}: {{ size.quantity }}
+                    </div>
+                </td>
+                <td>
+                    <a class="btn btn-outline-dark" href="#" role="button" data-bs-toggle="collapse"
+                        href="#form_clothes" aria-expanded="false" (click)="scrollToEndAndEdit(producto._id)">Editar</a>
+                </td>
+                <td>
+                    <a class="btn btn-outline-dark" href="#" role="button" data-bs-toggle="collapse"
+                        href="#form_clothes" aria-expanded="false" (click)="scrollToEndAndDelete(producto._id)">Eliminar</a>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>
+
+<div *ngIf="isSearching == true" class="table-responsive bg-white shadow px-1 pb-1 rounded notExpand">
+    <table class="table table-hover " >
+        <thead class="position-sticky top-0 bg-white shadow-sm rounded ">
+            <th class="position-sticky top-0 bg-white">
+                #
+            </th>
+            <th class="position-sticky top-0 bg-white">
+                Marca
+            </th>
+            <th class="position-sticky top-0 bg-white">
+                Categoría
+            </th>
+            <th class="position-sticky top-0 bg-white table-name">
+                Nombre
+            </th>
+            <th class="position-sticky top-0 bg-white table-description">
+                Descripción
+            </th>
+            <th class="position-sticky top-0 bg-white">
+                Imagen
+            </th>
+            <th class="position-sticky top-0 bg-white">
+                Talla y Cantidad en inventario
+            </th>
+
+            <th class="position-sticky top-0 bg-white">
+                Acciones
+            </th>
+
+            <th class="">
+                <button class="btn btn-outline-dark btn-lg me-3 pt-1 " (click)="refreshTable()"><i
+                        class='bx bx-refresh align-middle'></i></button>
+                <button class="btn btn-outline-dark btn-lg ms-3 pt-1 " (click)="sortTable()"><i
+                        class='bx bx-sort align-middle'></i></button>
             </th>
         </thead>
         <tbody>
 
 
-            <!-- @foreach ($productos as $pro) -->
-                <tr>
-                    <td>
-                        <!-- {{ $pro->id }} -->
-                        1
-                    </td>
-                    <td>
-                        <!-- @foreach ($trademarks as $trade) -->
-                            <!-- @if ($trade->id == $pro->trademark_id) -->
-                                <!-- {{ $trade->name }} -->
-                            <!-- @endif -->
-                        <!-- @endforeach {{-- trademark_id -> name --}} -->
-                        Ejemplo
-                    </td>
-                    <td>
-                        <!-- @foreach ($typeclothes as $type) -->
-                            <!-- @if ($type->id == $pro->type_clothes_id) -->
-                                <!-- {{ $type->type }} -->
-                            <!-- @endif -->
-                        <!-- @endforeach {{-- trademark_id -> name --}} -->
-                        Ejemplo
-                    </td>
-                    <td>
-                        <!-- {{ $pro->type_costumer_clothe }} {{-- type_costumer_clothe --}} -->
-                        Ejemplo
-                    </td>
-                    <td>
-                        <!-- {{ $pro->name }} {{-- name --}} -->
-                        Ejemplo
-                    </td>
-                    <td>
-                        <!-- {{ $pro->description }} {{-- description --}} -->
-                        Ejemplo
-                    </td>
-                    <td>
-                        <!-- <img style="max-width: 100px" src="{{ $pro->img }}" alt=""> {{-- img --}} -->
-                        imagen
-                    </td>
-                    <td>
-                        <!-- {{ $pro->size }} {{-- size --}} -->
-                        Ejemplo
-                    </td>
-                    <td>
-                        <!-- {{ $pro->stock }} {{-- stock --}} -->
-                        Ejemplo
-                    </td>
-                    <td>
-                        <a class="btn btn-outline-dark" href="#" role="button" data-bs-toggle="collapse" href="#form_clothes" aria-expanded="false" aria-controls="form_clothes" (click)="scrollToEnd()">Editar</a>
-                    </td>
-                    <td>
-                        <a class="btn btn-outline-dark" href="#" role="button" data-bs-toggle="collapse" href="#form_clothes" aria-expanded="false" aria-controls="form_clothes" (click)="scrollToEnd()">Eliminar</a>
-                    </td>
-                </tr>
-            <!-- @endforeach -->
+            <tr *ngIf="searchResult.name != ''">
+                <td>1</td>
+                <td>{{ searchResult.trademark }}</td>
+                <td>
+                    <div *ngFor="let categoria of searchResult.category">
+                        {{ categoria.name }}
+                    </div>
+                </td>
+                <td class="table-name">{{ searchResult.name }}</td>
+                <td class="table-description">{{ searchResult.description }}</td>
+                <td>
+                    <img src="{{ searchResult.image }}" alt="" style="max-width: 150px;">
+                </td>
+                <td>
+                    <div *ngFor="let size of searchResult.size">
+                        {{ size.name }}: {{ size.quantity }}
+                    </div>
+                </td>
+                <td>
+                    <a class="btn btn-outline-dark" href="#" role="button" data-bs-toggle="collapse"
+                        href="#form_clothes" aria-expanded="false" (click)="scrollToEndAndEdit(searchResult._id)">Editar</a>
+                </td>
+                <td>
+                    <a class="btn btn-outline-dark" href="#" role="button" data-bs-toggle="collapse"
+                        href="#form_clothes" aria-expanded="false" (click)="scrollToEndAndDelete(searchResult._id)">Eliminar</a>
+                </td>
+            </tr>
 
         </tbody>
     </table>

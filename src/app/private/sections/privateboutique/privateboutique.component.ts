@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { InventarioService } from 'src/app/services/inventario.service';
 
 @Component({
   selector: 'app-privateboutique',
@@ -6,7 +7,20 @@ import { Component } from '@angular/core';
   styleUrls: ['./privateboutique.component.css']
 })
 export class PrivateboutiqueComponent {
-  scrollToEnd() {
+
+  
+
+  constructor(public inventarioService: InventarioService) { }
+
+  scrollToEnd(tabla: string) {
+
+    switch (tabla) {
+      case "inventario":
+        this.inventarioService.formAction("adding");
+        break;
+    }
+
+
     setTimeout(() => {
       const scrollHeight = document.documentElement.scrollHeight;
       const windowHeight = window.innerHeight;
